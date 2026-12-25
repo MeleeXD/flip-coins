@@ -1144,16 +1144,15 @@
     }
 
     function rebirth() {
+      const maxRebirths = 3;
       const currentRebirths = state.rebirths || 0;
-      if (currentRebirths >= 2) { showToast('You have reached the maximum of 2 rebirths!'); return; }
+      if (currentRebirths >= maxRebirths) { showToast('You have reached the maximum of 2 rebirths!'); return; }
 
       const nextRebirth = currentRebirths + 1;
-      const cost = nextRebirth === 1 ? 100000 : 200000;
+      const cost = currentRebirths * 100000;
       if (state.coins < cost) { showToast(`You need ${cost.toLocaleString()} coins for Rebirth ${nextRebirth}!`); return; }
 
-      const confirmText = nextRebirth === 1
-        ? 'Rebirth 1 costs 100,000 coins. After paying, you keep 10% of your remaining coins, lose half your Luck Upgrade levels, and reset your achievements. Continue?'
-        : 'Rebirth 2 costs 200,000 coins. After paying, you keep 10% of your remaining coins and Luck, lose all skins except Classic Gold, but keep your achievements. Continue?';
+      const confirmText = `Rebirth ${currentRebirths} costs ${currentRebirths}00,000 coins. After paying, you keep 10% of your remaining coins, lose half your Luck Upgrade levels, and reset your achievements. Continue?`;
       if (!confirm(confirmText)) return;
 
       state.coins -= cost;
@@ -1172,13 +1171,19 @@
           state.achievementLuck += beginner.luckReward || 0;
           showToast(`🏆 Achievement Unlocked: ${beginner.title} (${beginner.rewardText})`);
         }
-      } else {
+      } else if (nextRebirth == 2) {
         state.luckLevel = Math.floor(state.luckLevel * 0.10);
         state.achievementLuck = Math.floor((state.achievementLuck || 0) * 0.10);
         state.unlockedSkins = [1];
         state.equippedSkin = 1;
         state.rebirths = 2;
         // Achievements are intentionally preserved for Rebirth 2.
+      } else if (nextRebirth == 3) {
+        state.luckLevel = Math.floor(state.luckLevel * 0.10);
+        state.achievementLuck = Math.floor((state.achievementLuck || 0) * 0.10);
+        state.unlockedSkins = [1];
+        state.equippedSkin = 1;
+        state.rebirths = 3;
       }
 
       checkAchievements();
