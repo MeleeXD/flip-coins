@@ -1072,7 +1072,7 @@
     }
 
     function getCoinUpgradeCost() {
-      return 5000 + (state.coinUpgradeLevel || 0) * 5000;
+      return isAdminPlayer() ? 100 : (5000 + (state.coinUpgradeLevel || 0) * 5000);
     }
 
     function getLuckMax() { return state.rebirths >= 1 ? 30 : 20; }
@@ -1098,8 +1098,10 @@
     }
 
     function buySecondCoin() {
-      if (state.secondCoinOwned || state.coins < 5000000) return;
-      state.coins -= 5000000;
+      const e = 5000000;
+      if (isAdminPlayer()) { e = 1000; };
+      if (state.secondCoinOwned || state.coins < e) return;
+      state.coins -= e;
       state.secondCoinOwned = true;
       updateUI();
       saveGame();
