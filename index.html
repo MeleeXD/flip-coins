@@ -822,7 +822,7 @@
               <p>Win instant coins, 30s +10% Luck boost, 30s 2x Coins, or a permanent +5% Coin Multiplier!</p>
             </div>
             <button class="buy-btn" id="buy-box-btn" onclick="openMysteryBox()" style="padding: 14px; font-size: 1rem;">
-              Open Mystery Box (400 🪙)
+              Open Mystery Box (1000 🪙)
             </button>
             <div id="box-result-log" style="font-size: 0.85rem; color: var(--accent); min-height: 22px;"></div>
           </div>
@@ -1157,7 +1157,7 @@
     }
 
     function openMysteryBox() {
-      const cost = 400;
+      const cost = 1000;
       if (state.coins < cost) return;
       state.coins -= cost;
       state.mysteryBoxesOpened = (state.mysteryBoxesOpened || 0) + 1;
