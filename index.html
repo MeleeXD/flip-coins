@@ -817,7 +817,7 @@
           <div class="upgrade-item" style="flex-direction: column; align-items: stretch; text-align: center; gap: 14px;">
             <div class="upgrade-info">
               <h4>🎁 Lucky Mystery Box</h4>
-              <p>Win instant coins, 30s +10% Luck boost, 30s 2x Coins, or a permanent +5% Coin Multiplier!</p>
+              <p>Win instant coins, 30s +10% Luck boost, 30s 2x Coins, or a permanent +5% Coin Multiplier! Scam right? Nope it isn't!<p>
             </div>
             <button class="buy-btn" id="buy-box-btn" onclick="openMysteryBox()" style="padding: 14px; font-size: 1rem;">
               Open Mystery Box (400 🪙)
@@ -1153,7 +1153,7 @@
     }
 
     function openMysteryBox() {
-      const cost = 400;
+      const cost = (state.mysteryBoxesOpened * 100) + 400;
       if (state.coins < cost) return;
       state.coins -= cost;
       state.mysteryBoxesOpened = (state.mysteryBoxesOpened || 0) + 1;
