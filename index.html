@@ -1421,7 +1421,7 @@
     function rebirth() {
       const currentRebirths = state.rebirths || 0;
       const nextRebirth = currentRebirths + 1;
-      const costs = [100000, 200000, 300000, 400000];
+      const costs = [100000, 200000, 300000, 1000000];
       if (currentRebirths >= 4) {
         showToast('You have reached the maximum of 4 rebirths!');
         return;
@@ -1832,11 +1832,13 @@
 
     // Promo codes are local to this save. Add or edit entries in this table to create more codes.
     const REDEEM_CODES = {
-      WELCOME: { coins: 5000, message: 'Welcome bonus!' },
-      COINFLIP: { coins: 10000, message: 'Coin Flip bonus!' },
-      MELCOIN: { coins: 25000, message: 'Mel Coin celebration!' },
-      EDTHEREX: { coins: 25000, message: 'Ed the Rex celebration!' }
-    };
+      WELCOME: { coins: 5000, message: 'Welcome bonus! (6) ' },
+      COINFLIP: { coins: 10000, message: '(5) Coin Flip bonus!' },
+      DEVPRIZE: { coins: 50000, message: '(1) Prize from dev :3' },
+      CHESS: { coins: 10000, message: 'BRILLIANT! (3)' },
+      MELWIVGEL: { coins: 400000, message: 'imagine someone with gelly (2)' },
+      65132: { coins: 1000000, message: 'WHAAAA- You... figured the secret code?!' }
+    }
 
     document.getElementById('redeem-code-btn').addEventListener('click', () => {
       const input = document.getElementById('redeem-code-input');
