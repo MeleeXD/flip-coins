@@ -1173,10 +1173,11 @@
     }
 
     function rebirth() {
+      const maxRebirths = 3;
       const currentRebirths = state.rebirths || 0;
       const nextRebirth = currentRebirths + 1;
       const costs = [100000, 200000, 300000];
-      if (currentRebirths >= 3) {
+      if (currentRebirths >= maxRebirths) {
         showToast('You have reached the maximum of 3 rebirths!');
         return;
       }
