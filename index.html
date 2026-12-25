@@ -1099,7 +1099,7 @@
 
     function buySecondCoin() {
       const e = 5000000;
-      if (isAdminPlayer()) { e = 1000; };
+      return isAdminPlayer() ? e = 1000 : e = 5000000;
       if (state.secondCoinOwned || state.coins < e) return;
       state.coins -= e;
       state.secondCoinOwned = true;
